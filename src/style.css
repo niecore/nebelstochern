@@ -24,8 +24,7 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 #logo { display: block; width: min(420px, 100%); height: auto; }
 #eingabe footer { margin-top: 40px; font-size: 16px; }
 #eingabe footer a { color: var(--grau); }
-#eingabe > p { margin: 10px 0 22px; }
-#form { display: grid; gap: 10px; }
+#form { display: grid; gap: 10px; margin-top: 22px; }
 #form label { font-weight: 600; }
 textarea { width: 100%; padding: 12px; border: 2px solid var(--tinte); border-radius: 6px; font: 16px/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
 #fehler { color: #a3123a; font-weight: 600; }
@@ -37,29 +36,32 @@ header { display: flex; align-items: center; gap: 14px; padding: 10px 16px 6px; 
 #titel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px; }
 #komponist { font-size: 16px; line-height: 1.2; color: var(--grau); }
 #komponist:empty { display: none; }
-#blatt { flex: 1; min-height: 120px; overflow: hidden auto; padding: 0 8px; }
-#noten-rahmen { position: relative; max-width: 1200px; margin: 0 auto; }
+#blatt { flex: 1; display: flex; min-height: 120px; overflow: hidden auto; }
+#noten-rahmen { position: relative; flex: none; margin: 0 auto auto; overflow: hidden; }
 #noten { position: relative; }
 #noten svg { display: block; }
 #marke { position: absolute; left: 0; top: 0; border-radius: 6px; background: var(--marke); }
 #noten .abcjs-note { cursor: pointer; }
 
-#pult { flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
-#stimmen { display: grid; gap: 4px; max-height: 42dvh; overflow-y: auto; }
-.stimme { position: relative; height: 56px; background: var(--ton-hell); overflow: hidden; }
-.fuellung { position: absolute; inset: 0 auto 0 0; background: var(--ton); }
-.name { position: absolute; inset: 0 auto 0 0; width: 116px; padding: 0 4px 0 16px; color: #fff; font-size: 23px; font-weight: 600; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stimme input { position: absolute; left: 116px; top: 0; width: calc(100% - 200px); height: 100%; }
-.solo { position: absolute; right: 8px; top: 6px; width: 64px; height: 44px; border-radius: 6px; background: #fff; font-size: 17px; font-weight: 600; }
-.solo[aria-pressed=true] { background: var(--tinte); color: #fff; }
-.stimme.aus { background: var(--flaeche); }
-.stimme.aus .name { color: var(--grau); text-decoration: line-through; }
-.stimme.aus :is(.fuellung, input) { visibility: hidden; }
-.name:focus-visible, .solo:focus-visible { outline-offset: -4px; }
-
+#pult { position: relative; flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); border-top: 2px solid var(--tinte); }
+#regler { display: none; position: absolute; left: 0; right: 0; bottom: 100%; max-height: calc(100dvh - 76px); overflow-y: auto; background: #fff; border-top: 2px solid var(--tinte); }
+#regler.offen { display: block; }
+#leiste { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
+#knoepfe { flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; }
+.chip { flex: 1 0 auto; min-width: 48px; height: 44px; padding: 0 5px; border-radius: 6px; background: var(--ton); color: #fff; font-size: 16px; font-weight: 600; }
+#uebung { flex: 1; min-width: 0; min-height: 63px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; } /* feste Höhe: die Noten springen beim Wählen nicht */
+.klein { display: block; margin-bottom: 2px; font-size: 14px; line-height: 1.2; color: var(--grau); }
+#modi { display: flex; }
+#modi button { flex: 1 1 auto; height: 48px; padding: 0 4px; border: solid var(--ton); border-width: 2px 0; font-size: 15px; font-weight: 600; color: var(--ton); }
+#modi button:last-child { border-right-width: 2px; border-radius: 0 6px 6px 0; }
+#modi [aria-pressed=true] { background: var(--ton); color: #fff; }
+#modi #meine { flex: 0 1 auto; min-width: 44px; max-width: 76px; margin-right: 6px; padding: 0 6px; border: 0; background: var(--ton); color: #fff; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#modi #meine + button { border-left-width: 2px; border-radius: 6px 0 0 6px; }
+#modi button:focus-visible, .chip:focus-visible { outline-offset: -4px; }
+#mehr { flex: none; margin-left: auto; width: 44px; height: 48px; padding: 0; border-radius: 6px; display: grid; place-items: center; }
+#mehr[aria-expanded=true] { background: var(--flaeche); }
+#mehr svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 input[type=range] { -webkit-appearance: none; appearance: none; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
-.stimme input::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 32px; border-radius: 3px; background: #fff; }
-.stimme input::-moz-range-thumb { width: 6px; height: 32px; border: 0; border-radius: 3px; background: #fff; }
 
 #schleife { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px 0; }
 #schleife input[type=number] { width: 62px; height: 44px; border: 2px solid var(--tinte); border-radius: 6px; text-align: center; }
@@ -74,30 +76,43 @@ input[type=range] { -webkit-appearance: none; appearance: none; margin: 0; backg
 .tempo input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--tinte); }
 .tempo input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--tinte); }
 
-.transport { display: grid; grid-template-columns: 1fr 72px 1fr; align-items: center; padding: 4px 12px 12px; }
-.transport .text { text-decoration: none; font-weight: 400; text-align: left; justify-self: start; }
-.transport #wiederholen { justify-self: end; }
+.transport { display: flex; justify-content: space-between; padding: 4px 12px 8px; }
+.transport .text { text-decoration: none; font-weight: 400; }
 #wiederholen[aria-pressed=true] { font-weight: 600; text-decoration: underline; }
-#play { width: 72px; height: 72px; padding: 0; border-radius: 50%; background: var(--tinte); display: grid; place-items: center; }
-#play svg { width: 32px; height: 32px; fill: #fff; }
+#play { flex: none; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: var(--tinte); display: grid; place-items: center; }
+#play svg { width: 24px; height: 24px; fill: #fff; }
 
 /* Teilen */
 dialog { width: min(440px, calc(100vw - 24px)); padding: 22px; border: 0; border-radius: 10px; color: inherit; }
 dialog::backdrop { background: rgb(26 32 54 / 0.6); }
 #qr { display: block; width: 100%; margin: 12px 0; image-rendering: pixelated; }
 #qr-info { margin-bottom: 14px; }
+#qr-info:empty { display: none; }
 .schliessen { display: block; margin: 8px 0 0 auto; }
 
-@media (min-width: 760px) {
-  #pult { display: grid; grid-template-columns: 1fr 360px; align-items: end; border-top: 4px solid var(--tinte); }
-  #stimmen { grid-row: 1 / span 3; grid-template-columns: 1fr 1fr; align-self: stretch; }
-  .stimme { height: auto; min-height: 64px; }
-  .solo { top: calc(50% - 22px); }
+/* Großer Bildschirm: alles in einer Leiste, nichts zum Aufklappen */
+@media (min-width: 1000px) and (min-height: 600px) {
+  #pult { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 10px 16px; border-top-width: 4px; }
+  #regler, #regler.offen, #leiste, .transport { display: contents; }
+  #mehr { display: none; }
+  #play { order: 1; width: 60px; height: 60px; }
+  #uebung { order: 2; flex: 0 1 340px; }
+  .tempo { order: 3; flex: 1 1 200px; min-width: 0; padding: 0; }
+  #anfang { order: 4; }
+  #wiederholen { order: 5; min-width: 116px; }
+  #schleife { order: 0; flex-basis: 100%; padding: 0; justify-content: flex-end; }
+  .haken { margin-left: 12px; }
 }
-@media (max-width: 759px) and (max-height: 720px) {
-  .stimme { height: 46px; }
-  .solo { top: 1px; }
-  .transport { padding-bottom: 6px; }
-  #play { width: 60px; height: 60px; justify-self: center; }
+/* Handy quer: Höhe den Noten überlassen */
+@media (max-height: 480px) {
+  header { padding: 2px 16px 0; }
+  #titel { font-size: 22px; }
+  #komponist { display: none; }
+  #leiste { padding: 3px 8px; }
+  }
+@media (max-width: 430px) {
+  #leiste { gap: 4px; padding: 6px 4px; }
+  #modi button { padding: 0 2px; font-size: 14px; }
+  #modi #meine { flex-shrink: 0; margin-right: 4px; padding: 0 4px; }
 }
-@media (prefers-reduced-motion: no-preference) { #blatt { scroll-behavior: smooth; } }
+@media (max-width: 380px) { #modi button { padding: 0 1px; font-size: 13px; } }

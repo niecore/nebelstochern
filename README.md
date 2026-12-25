@@ -1,6 +1,6 @@
-# nebelstochern.de
+# nebelstochern.app
 
-„Nicht im Nebel stochern!“ Webseite zum Üben von Chorstimmen. Sie spielt Lieder in ABC-Notation ab, mit einzeln schaltbaren Stimmen, Lautstärke je Stimme und einstellbarem Tempo.
+„Nicht im Nebel stochern!“ Webseite zum Üben von Chorstimmen. Sie spielt Lieder in ABC-Notation ab, mit Übe-Modi für die eigene Stimme (Lernen, Mitsingen, Auswendig) und einstellbarem Tempo.
 
 Lieder werden nirgends gespeichert. Das Lied steckt komprimiert hinter dem `#` im Link oder QR-Code, und diesen Teil schickt der Browser nicht an den Server.
 

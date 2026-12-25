@@ -7,18 +7,24 @@ import { barRange, draw, inspect } from './song.js';
 import { Player } from './player.js';
 
 const $ = (id) => document.getElementById(id);
-const FARBEN = [
-  ['#B3125A', '#F6D9E5'], ['#A34A00', '#FBE3CF'], ['#00706B', '#CFEBE8'], ['#2B45B8', '#DCE2FA'],
-  ['#7A1FA2', '#EEDCF5'], ['#5D6300', '#E9EBC8'], ['#8A3B2E', '#F3DDD8'], ['#3D5566', '#DBE4EA'],
+const FARBEN = ['#B3125A', '#A34A00', '#00706B', '#2B45B8', '#7A1FA2', '#5D6300', '#8A3B2E', '#3D5566'];
+// Die Farbstärke der Noten zeigt die Lautstärke
+const STUFEN = [
+  { gain: 0, opacity: 0.18 },
+  { gain: 0.35, opacity: 0.45 },
+  { gain: 0.8, opacity: 1 },
 ];
+const [AUS, LEISE, LAUT] = [0, 1, 2];
 const ICON = { play: 'M9 4l19 12L9 28z', pause: 'M8 5h6v22H8zM18 5h6v22h-6z' };
 
 const player = new Player();
 let abc = '';
 let song = null;
-let voices = []; // { name, on, vol }
-let solo = -1;
-let drawnWidth = 0;
+let voices = []; // { name, stufe }
+let mine = -1; // die eigene Stimme, -1: noch keine gewählt
+let mode = 'mitsingen';
+let drawnFor = '';
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let current = null;
 
 /* ---------- Lied öffnen ---------- */
@@ -27,11 +33,12 @@ function open(text) {
   const info = inspect(text); // wirft, wenn keine Noten drin sind
   closePlayer();
   abc = text;
-  voices = info.names.map((name) => ({ name, on: true, vol: 70 }));
-  solo = -1;
+  voices = info.names.map((name) => ({ name, stufe: LAUT }));
+  mine = -1;
+  showPanel(false);
   $('titel').textContent = info.title;
   $('komponist').textContent = info.composer;
-  document.title = `${info.title} – nebelstochern.de`;
+  document.title = `${info.title} – nebelstochern.app`;
   $('eingabe').hidden = true;
   $('spieler').hidden = false;
   buildVoices();
@@ -39,7 +46,7 @@ function open(text) {
   setLoopUi(false);
   $('von').value = song.firstBar;
   $('bis').value = song.lastBar;
-  $('blatt').scrollTop = 0;
+  $('blatt').scrollTo(0, 0);
 }
 
 function closePlayer() {
@@ -49,7 +56,7 @@ function closePlayer() {
 }
 
 function showInput(text = '', error = '') {
-  document.title = 'nebelstochern.de – Chorstimmen üben';
+  document.title = 'nebelstochern.app – Chorstimmen üben';
   player.pause();
   showPlaying();
   $('spieler').hidden = true;
@@ -89,7 +96,7 @@ $('form').addEventListener('submit', async (e) => {
 $('abbrechen').addEventListener('click', () => {
   $('eingabe').hidden = true;
   $('spieler').hidden = false;
-  document.title = `${$('titel').textContent} – nebelstochern.de`;
+  document.title = `${$('titel').textContent} – nebelstochern.app`;
   render();
 });
 $('aendern').addEventListener('click', () => showInput(abc));
@@ -98,79 +105,118 @@ addEventListener('hashchange', openFromHash);
 /* ---------- Noten ---------- */
 
 function render() {
-  const width = Math.min($('blatt').clientWidth - 16, 1200);
-  if (width <= 0) return;
-  drawnWidth = width;
-  song = draw(abc, $('noten'), width, (pos) => { player.seek(pos); follow(true); });
+  const view = { width: $('blatt').clientWidth, height: $('blatt').clientHeight };
+  if (!view.width) return;
+  drawnFor = `${view.width}x${view.height}`;
+  song = draw(abc, $('noten'), view, shownVoice(), (pos) => { player.seek(pos); follow(true); });
+  const svg = $('noten').querySelector('svg');
+  svg.setAttribute('viewBox', `0 0 ${song.width} ${song.height}`);
+  for (const el of [svg, $('noten')]) {
+    el.style.width = `${song.width * song.scale}px`;
+    el.style.height = `${song.height * song.scale}px`;
+  }
   player.load(song);
   current = null;
   paintVoices();
   follow(true);
 }
 
+let resizing = 0;
 new ResizeObserver(() => {
-  if ($('spieler').hidden || !song) return;
-  if (Math.min($('blatt').clientWidth - 16, 1200) !== drawnWidth) render();
+  clearTimeout(resizing);
+  resizing = setTimeout(() => {
+    if (!$('spieler').hidden && song && drawnFor !== `${$('blatt').clientWidth}x${$('blatt').clientHeight}`) render();
+  }, 120);
 }).observe($('blatt'));
 
+// Kommt eine neue Zeile dran, rückt sie nach oben. Dazwischen steht das Blatt still.
 function follow(force = false) {
   if (!song) return;
   const pos = player.position + 1e-6;
   const c = song.cursor.findLast((x) => x.pos <= pos) ?? song.cursor[0];
   if (c === current && !force) return;
-  const newLine = !current || c.top !== current.top;
+  const newLine = c.top !== current?.top;
   current = c;
+  const s = song.scale;
   const m = $('marke');
   m.hidden = false;
-  m.style.width = `${c.width + 12}px`;
-  m.style.height = `${c.height + 12}px`;
-  m.style.transform = `translate(${c.left - 6}px, ${c.top - 6}px)`;
-  if (newLine) $('blatt').scrollTop = Math.max(0, c.top - 16);
+  m.style.width = `${c.width * s + 12}px`;
+  m.style.height = `${c.height * s + 12}px`;
+  m.style.transform = `translate(${c.left * s - 6}px, ${c.top * s - 6}px)`;
+  if (newLine || force) $('blatt').scrollTo({ top: c.top === song.cursor[0].top ? 0 : c.top * s - 8, behavior: calm.matches ? 'instant' : 'smooth' });
 }
 
 /* ---------- Stimmen ---------- */
 
-const audible = (i) => (solo >= 0 ? solo === i : voices[i].on);
+// Die Modi bestimmen Lautstärken und Notenbild
+const MODI = {
+  lernen: { ich: LAUT, andere: AUS },
+  mitsingen: { ich: LAUT, andere: LEISE },
+  auswendig: { ich: AUS, andere: LAUT },
+};
+
+function choose(voice, next = 'mitsingen') {
+  const before = shownVoice();
+  mine = voice;
+  mode = next;
+  voices.forEach((v, i) => {
+    v.stufe = mine < 0 ? LAUT : MODI[mode][i === mine ? 'ich' : 'andere'];
+  });
+  paintPractice();
+  if (shownVoice() !== before) render();
+  else paintVoices();
+}
+const shownVoice = () => (mine >= 0 && mode === 'lernen' ? mine : -1);
+
+function paintPractice() {
+  $('uebung').hidden = voices.length < 2;
+  $('wahl').hidden = mine >= 0;
+  $('modi').hidden = mine < 0;
+  if (mine < 0) return;
+  $('modi').style.setProperty('--ton', FARBEN[mine % FARBEN.length]);
+  $('meine').textContent = voices[mine].name;
+  $('meine').setAttribute('aria-label', `Meine Stimme: ${voices[mine].name}. Ändern`);
+  for (const b of $('modi').querySelectorAll('[data-modus]')) b.setAttribute('aria-pressed', b.dataset.modus === mode);
+}
+$('meine').addEventListener('click', () => { choose(-1); $('knoepfe').firstChild.focus(); });
+for (const b of $('modi').querySelectorAll('[data-modus]')) b.addEventListener('click', () => choose(mine, b.dataset.modus));
 
 function buildVoices() {
-  $('stimmen').replaceChildren(...voices.map((v, i) => {
-    const [ton, hell] = FARBEN[i % FARBEN.length];
-    const row = document.createElement('div');
-    row.className = 'stimme';
-    row.style.setProperty('--ton', ton);
-    row.style.setProperty('--ton-hell', hell);
-    const fill = Object.assign(document.createElement('div'), { className: 'fuellung' });
-    const name = Object.assign(document.createElement('button'), { className: 'name', textContent: v.name, title: v.name });
-    const vol = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: 100, value: v.vol });
-    vol.setAttribute('aria-label', `Lautstärke ${v.name}`);
-    const s = Object.assign(document.createElement('button'), { className: 'solo', textContent: 'Solo' });
-    s.setAttribute('aria-label', `Solo ${v.name}`);
-    name.onclick = () => {
-      if (solo >= 0) { solo = -1; v.on = true; } else v.on = !v.on;
-      paintVoices();
-    };
-    vol.oninput = () => { v.vol = +vol.value; paintVoices(); };
-    s.onclick = () => { solo = solo === i ? -1 : i; paintVoices(); };
-    row.append(fill, name, vol, s);
-    return row;
+  $('knoepfe').replaceChildren(...voices.map((v, i) => {
+    const chip = Object.assign(document.createElement('button'), { className: 'chip', textContent: v.name, title: v.name });
+    chip.style.setProperty('--ton', FARBEN[i % FARBEN.length]);
+    chip.onclick = () => { choose(i); $('meine').focus(); };
+    return chip;
   }));
+  paintPractice();
 }
 
 function paintVoices() {
-  [...$('stimmen').children].forEach((row, i) => {
-    const on = audible(i);
-    row.classList.toggle('aus', !on);
-    row.querySelector('.fuellung').style.width = `calc(116px + (100% - 200px) * ${voices[i].vol / 100})`;
-    row.querySelector('.name').setAttribute('aria-pressed', on);
-    row.querySelector('.solo').setAttribute('aria-pressed', solo === i);
-    for (const el of $('noten').querySelectorAll(`.abcjs-v${i}:is(.abcjs-note, .abcjs-rest, .abcjs-beam-elem)`)) {
-      el.style.color = FARBEN[i % FARBEN.length][0];
+  const only = shownVoice();
+  const ownText = mine >= 0 && $('noten').querySelector(`.abcjs-v${mine} .abcjs-lyric, .abcjs-lyric.abcjs-v${mine}`);
+  voices.forEach((v, i) => {
+    const stufe = STUFEN[v.stufe];
+    if (only >= 0 && only !== i) return;
+    for (const el of $('noten').querySelectorAll(`.abcjs-v${only >= 0 ? 0 : i}:is(.abcjs-note, .abcjs-rest, .abcjs-beam-elem)`)) {
+      el.style.color = FARBEN[i % FARBEN.length];
       el.style.fill = 'currentColor';
-      el.style.opacity = on ? '' : '0.28';
+      // Steht der Text nur bei einer anderen Stimme, bleibt er lesbar
+      for (const part of el.children.length ? el.children : [el]) {
+        const keep = mine >= 0 && !ownText && part.matches('.abcjs-lyric');
+        part.style.opacity = keep ? '' : stufe.opacity;
+      }
     }
   });
-  player.setLevels(voices.map((v, i) => (audible(i) ? v.vol / 100 : 0)));
+  player.setLevels(voices.map((v) => STUFEN[v.stufe].gain));
 }
+
+// Am Handy liegen die Regler zugeklappt unter der Leiste
+function showPanel(on) {
+  $('regler').classList.toggle('offen', on);
+  $('mehr').setAttribute('aria-expanded', on);
+}
+$('mehr').addEventListener('click', () => showPanel(!$('regler').classList.contains('offen')));
+$('blatt').addEventListener('click', () => showPanel(false));
 
 /* ---------- Abspielen ---------- */
 
@@ -257,7 +303,7 @@ $('teilen').addEventListener('click', async () => {
     ? `Das Lied ist zu lang für einen QR-Code (${n} Zeichen). Der Link funktioniert.`
     : shareLink.length > QR_COMFORT
       ? `Der QR-Code ist sehr fein (${n} Zeichen). Drucke ihn groß oder verschicke den Link.`
-      : 'Mit der Handykamera scannen oder den Link verschicken.';
+      : '';
   $('kopieren').textContent = 'Link kopieren';
   $('senden').hidden = !navigator.share;
   $('teilen-dialog').showModal();

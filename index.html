@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<title>nebelstochern.de – Chorstimmen üben</title>
+<title>nebelstochern.app – Chorstimmen üben</title>
 <!-- Absichtlich kein Web-Manifest: Damit würde "Zum Startbildschirm" die Startseite statt des Lied-Links speichern. -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Chorstimmen üben: einzelne Stimmen hören, Tempo und Lautstärke einstellen.">
+<meta name="description" content="Chorstimmen üben: die eigene Stimme lernen, mitsingen und auswendig üben.">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
 <main id="eingabe" hidden>
-  <h1><img id="logo" src="/logo.svg" alt="nebelstochern.de" width="844" height="184"></h1>
-  <p>Nicht im Nebel stochern: Hier übst du deine Chorstimme. Füge ein Lied in ABC-Notation ein. Es wird nirgends gespeichert, sondern steckt nur in deinem Link.</p>
+  <h1><img id="logo" src="/logo.svg" alt="nebelstochern.app" width="900" height="184"></h1>
   <form id="form">
     <label for="abc">Noten (ABC)</label>
     <textarea id="abc" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="X:1&#10;T:Titel&#10;M:4/4&#10;L:1/4&#10;K:C&#10;V:S name=&quot;Sopran&quot;&#10;…"></textarea>
@@ -40,21 +39,32 @@
     <div id="noten-rahmen"><div id="marke" hidden></div><div id="noten"></div></div>
   </div>
   <section id="pult" aria-label="Steuerung">
-    <div id="stimmen"></div>
-    <div id="schleife" hidden>
-      <span>Takt</span><input id="von" type="number" inputmode="numeric" aria-label="Wiederholen ab Takt">
-      <span>bis</span><input id="bis" type="number" inputmode="numeric" aria-label="Wiederholen bis Takt">
-      <label class="haken"><input id="einzaehlen" type="checkbox" checked> Einzählen</label>
+    <div id="regler">
+      <div id="schleife" hidden>
+        <span>Takt</span><input id="von" type="number" inputmode="numeric" aria-label="Wiederholen ab Takt">
+        <span>bis</span><input id="bis" type="number" inputmode="numeric" aria-label="Wiederholen bis Takt">
+        <label class="haken"><input id="einzaehlen" type="checkbox" checked> Einzählen</label>
+      </div>
+      <div class="tempo">
+        <label for="tempo">Tempo</label>
+        <input id="tempo" type="range" min="40" max="130" step="5" value="100">
+        <output id="tempo-wert" for="tempo">100 %</output>
+      </div>
+      <div class="transport">
+        <button class="text" id="anfang">Zum Anfang</button>
+        <button class="text" id="wiederholen" aria-pressed="false">Wiederholen</button>
+      </div>
     </div>
-    <div class="tempo">
-      <label for="tempo">Tempo</label>
-      <input id="tempo" type="range" min="40" max="130" step="5" value="100">
-      <output id="tempo-wert" for="tempo">100 %</output>
-    </div>
-    <div class="transport">
-      <button class="text" id="anfang">Zum Anfang</button>
+    <div id="leiste">
       <button id="play" aria-label="Abspielen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4l19 12L9 28z"/></svg></button>
-      <button class="text" id="wiederholen" aria-pressed="false">Wiederholen</button>
+      <div id="uebung">
+        <div id="wahl"><span class="klein" id="wahl-titel">Meine Stimme</span><div id="knoepfe" role="group" aria-labelledby="wahl-titel"></div></div>
+        <div id="modi" role="group" aria-label="Üben" hidden>
+          <button id="meine"></button>
+          <button data-modus="lernen">Lernen</button><button data-modus="mitsingen">Mitsingen</button><button data-modus="auswendig">Auswendig</button>
+        </div>
+      </div>
+      <button id="mehr" aria-label="Regler" aria-expanded="false" aria-controls="regler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
     </div>
   </section>
 </div>

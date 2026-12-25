@@ -1,4 +1,4 @@
-# nebelstochern.de
+# nebelstochern.app
 
 Statische Webseite (Vite, reines JavaScript, kein Framework), die Chorlieder in ABC-Notation abspielt. Oberfläche und Dokumentation sind deutsch.
 
@@ -18,7 +18,7 @@ Statische Webseite (Vite, reines JavaScript, kein Framework), die Chorlieder in 
 - `src/main.js`: Oberfläche.
 
 ## Gestaltung
-Entwurf „A1 Liederbuch“: weiß, Schrift Vollkorn, jede Stimme hat eine Farbe in Noten und Regler. Die Stimmzeile ist zugleich Schalter (Name) und Lautstärkeregler (Fläche). Tippflächen mindestens 44 px.
+Entwurf „A1 Liederbuch“: weiß, Schrift Vollkorn, jede Stimme hat eine Farbe. Die Farbstärke der Noten zeigt die Lautstärke (laut, leise, aus). Die Lautstärke folgt allein aus dem Übe-Modus und ist bewusst nicht einstellbar. Tippflächen mindestens 44 px. Notenzeilen werden nach gemessener Taktbreite umgebrochen (`src/umbruch.js`), die aktuelle Zeile rückt beim Abspielen nach oben. Am Handy liegt unten nur eine schmale Leiste, die Regler klappen darüber auf; am großen Bildschirm steht alles in einer Leiste. Üben: erst „Meine Stimme“ wählen, dann Lernen (nur eigene Stimme), Mitsingen (alle, eigene laut) oder Auswendig (eigene stumm).
 
 Logo: erfundene Note mit verknotetem Hals, einfarbig `#1A2036` (auf dunklem Grund weiß), Schrift Vollkorn 600. Bewusst ohne Farbakzent, Verlauf oder Schein.
 
