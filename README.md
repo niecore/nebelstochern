@@ -1,55 +1,55 @@
-# nebelstochern.app
+<p align="center">
+  <a href="https://nebelstochern.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="logo/logo-dunkler-grund.svg">
+      <img src="logo/logo.svg" alt="nebelstochern.app" width="480">
+    </picture>
+  </a>
+</p>
 
-„Nicht im Nebel stochern!“ Webseite zum Üben von Chorstimmen. Sie spielt Lieder in ABC-Notation ab, mit Übe-Modi für die eigene Stimme (Lernen, Mitsingen, Auswendig) und einstellbarem Tempo.
+<p align="center">
+  Chorstimmen üben, direkt im Browser.<br>
+  <a href="https://nebelstochern.app"><strong>nebelstochern.app</strong></a>
+</p>
 
-Lieder werden nirgends gespeichert. Das Lied steckt komprimiert hinter dem `#` im Link oder QR-Code, und diesen Teil schickt der Browser nicht an den Server.
+## Worum es geht
 
-## Starten
+Zu Hause eine Chorstimme zu üben ist mühsam, wenn kein Klavier dasteht oder das Notenlesen schwerfällt. Man stochert im Nebel. nebelstochern.app spielt den Chorsatz vor, hebt die eigene Stimme hervor und zeigt in den Noten, wo man gerade ist.
 
-```sh
-npm install
-npm run dev      # http://localhost:5173, im WLAN auch vom Handy erreichbar
-npm test
-npm run build    # fertige Webseite in dist/
-```
+Eine Person fügt das Lied in [ABC-Notation](https://abcnotation.com) ein und verschickt einen Link oder QR-Code. Alle anderen tippen ihn an und üben, ohne Konto und ohne Installation.
 
-`dist/` ist eine rein statische Seite und läuft auf jedem Webspace, auch in einem Unterordner. Mit `https` ausliefern, sonst funktionieren „Link kopieren“, „Link senden“ und das Wachhalten des Bildschirms nicht.
+![Dasselbe Lied in den drei Modi Lernen, Mitsingen und Auswendig](doku/modi.png)
+
+| Modus | Du hörst | Du siehst |
+|---|---|---|
+| **Lernen** | nur deine Stimme | nur deine Zeile |
+| **Mitsingen** | deine laut, die anderen leise | alle, die anderen blass |
+| **Auswendig** | nur die anderen | alle, deine fast unsichtbar |
+
+Dazu kommen einstellbares Tempo, Einzählen und das Wiederholen einzelner Takte.
+
+## Lieder bleiben privat
+
+Es gibt keine Datenbank. Das ganze Lied steckt komprimiert hinter dem `#` im Link, und diesen Teil schickt der Browser nicht an den Server.
+
+Vor dem Verschicken bitte prüfen, ob Komposition, Text und Chorsatz frei sind oder eine Erlaubnis vorliegt.
 
 ## Ein Lied verschicken
 
-1. ABC-Text auf der Startseite einfügen und „Lied öffnen“ wählen.
+1. ABC-Text auf der [Startseite](https://nebelstochern.app) einfügen und „Lied öffnen“ wählen.
 2. „Teilen“ wählen: Link kopieren oder QR-Code speichern.
 
-Ohne Browser geht es auch:
-
-```sh
-npm run -s link -- beispiele/stille-nacht.abc https://deine-seite.example/
-```
-
-QR-Codes sind bis etwa 1.000 Zeichen gut scannbar und gehen technisch bis 2.953. Darüber gibt es nur den Link. Links zeigen fest auf die Adresse, unter der sie erstellt wurden: erst veröffentlichen, dann verschicken.
-
-## Veröffentlichen (Cloudflare)
-
-Die Seite läuft als Cloudflare Worker mit statischen Dateien (`wrangler.jsonc`). Cloudflare ist mit dem GitHub-Repo verbunden und veröffentlicht bei jedem Push auf `main` neu.
-
-- Build-Befehl: `npm run build`
-- Deploy-Befehl: `npx wrangler deploy`
-- Domain: im Worker unter „Settings > Domains & Routes“ als Custom Domain eintragen.
-
-`public/_headers` setzt die Sicherheits-Header. Sie erlauben nur Dateien von der eigenen Adresse.
-
-## Logo
-
-`logo/` enthält Logo, Zeichen und App-Symbol als SVG und PNG, auch für dunklen Grund. `public/` enthält die Fassungen, die die Webseite nutzt.
-
-## Lizenzen
-
-`npm run build` schreibt die Lizenztexte der Bausteine nach `public/lizenzen.txt`. Sie müssen mit ausgeliefert werden und sind auf der Startseite verlinkt.
-
-Für Lieder gilt: Vor dem Verschicken prüfen, ob Komposition, Text und Chorsatz frei sind oder eine Erlaubnis vorliegt.
-
-## ABC-Hinweise
+Ein vollständiges Beispiel mit vier Stimmen liegt in [`beispiele/stille-nacht.abc`](beispiele/stille-nacht.abc).
 
 - Jede Stimme ist ein `V:`. Den angezeigten Namen setzt `name="Sopran"`. Vier Stimmen ohne Namen heißen Sopran, Alt, Tenor, Bass.
 - `B` ist das deutsche H, `_B` das deutsche B. Vorzeichen der Tonart (`K:`) gelten automatisch.
 - Das Grundtempo steht in `Q:`, zum Beispiel `Q:1/4=80`. Fehlt es, gelten 90 Schläge pro Minute.
+- QR-Codes sind bis etwa 1.000 Zeichen gut scannbar und gehen technisch bis 2.953. Darüber gibt es nur den Link.
+
+## Verwendete Bausteine
+
+[abcjs](https://github.com/paulrosen/abcjs) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) und die Schrift [Vollkorn](https://github.com/FAlthausen/Vollkorn-Typeface) (SIL Open Font License 1.1). `npm run build` schreibt ihre Lizenztexte nach `public/lizenzen.txt`. Sie müssen mit ausgeliefert werden.
+
+## Lizenz
+
+[MIT](LICENSE)

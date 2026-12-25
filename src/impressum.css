@@ -1,0 +1,10 @@
+@import '@fontsource/vollkorn/400.css';
+@import '@fontsource/vollkorn/600.css';
+@import '@fontsource/vollkorn/700.css';
+@import './style.css';
+
+#impressum { max-width: 680px; margin: 0 auto; padding: 32px 16px; }
+#impressum h1 { margin-top: 28px; }
+#impressum h2 { margin: 24px 0 4px; font-size: 20px; }
+address { font-style: normal; }
+#impressum p a { color: inherit; }

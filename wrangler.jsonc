@@ -3,5 +3,9 @@
   // Rein statische Seite: kein Worker-Code, Cloudflare liefert nur dist/ aus.
   "name": "nebelstochern",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  // Die Domain muss als Zone im selben Cloudflare-Konto liegen, sonst schlägt das Deploy fehl.
+  "routes": [{ "pattern": "nebelstochern.app", "custom_domain": true }],
+  // Zusätzliche Adresse zum Testen; Lied-Links nur von der echten Domain verschicken.
+  "workers_dev": true
 }

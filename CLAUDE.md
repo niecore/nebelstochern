@@ -9,6 +9,7 @@ Statische Webseite (Vite, reines JavaScript, kein Framework), die Chorlieder in 
 - Keine Anfragen an fremde Server zur Laufzeit. Schrift liegt bei, Klang wird erzeugt.
 - Kein Web-Manifest: „Zum Startbildschirm“ soll den Lied-Link behalten.
 - `public/lizenzen.txt` und der Link darauf müssen bleiben. Neue Abhängigkeiten in `scripts/lizenzen.js` eintragen.
+- `impressum.html` und die Links darauf (Startseite und unter den Noten) müssen bleiben.
 - Verschickte Links müssen gültig bleiben. Ändert sich das Format, neue Versionsziffer vergeben und `1` weiter lesen können.
 
 ## Aufbau
