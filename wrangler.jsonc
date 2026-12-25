@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Rein statische Seite: kein Worker-Code, Cloudflare liefert nur dist/ aus.
+  "name": "nebelstochern",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}

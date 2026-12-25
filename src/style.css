@@ -1,0 +1,103 @@
+:root {
+  --tinte: #1a2036;
+  --grau: #565c72;
+  --flaeche: #e9ebf1;
+  --marke: #ffe58a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: #fff; color: var(--tinte); font: 400 18px/1.45 Vollkorn, serif; font-variant-numeric: lining-nums; -webkit-text-size-adjust: 100%; }
+h1, h2 { margin: 0; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+h1 { font-size: 32px; }
+h2 { font-size: 26px; }
+p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; font-variant-numeric: inherit; }
+button { cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+.text { min-height: 44px; padding: 0 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.haupt { min-height: 48px; padding: 0 22px; border-radius: 6px; background: var(--tinte); color: #fff; font-weight: 600; }
+.reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+
+/* Eingabe */
+#eingabe { max-width: 680px; margin: 0 auto; padding: 32px 16px; }
+#logo { display: block; width: min(420px, 100%); height: auto; }
+#eingabe footer { margin-top: 40px; font-size: 16px; }
+#eingabe footer a { color: var(--grau); }
+#eingabe > p { margin: 10px 0 22px; }
+#form { display: grid; gap: 10px; }
+#form label { font-weight: 600; }
+textarea { width: 100%; padding: 12px; border: 2px solid var(--tinte); border-radius: 6px; font: 16px/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+#fehler { color: #a3123a; font-weight: 600; }
+
+/* Spieler */
+#spieler { height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 14px; padding: 10px 16px 6px; }
+.kopf { flex: 1; min-width: 0; }
+#titel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px; }
+#komponist { font-size: 16px; line-height: 1.2; color: var(--grau); }
+#komponist:empty { display: none; }
+#blatt { flex: 1; min-height: 120px; overflow: hidden auto; padding: 0 8px; }
+#noten-rahmen { position: relative; max-width: 1200px; margin: 0 auto; }
+#noten { position: relative; }
+#noten svg { display: block; }
+#marke { position: absolute; left: 0; top: 0; border-radius: 6px; background: var(--marke); }
+#noten .abcjs-note { cursor: pointer; }
+
+#pult { flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
+#stimmen { display: grid; gap: 4px; max-height: 42dvh; overflow-y: auto; }
+.stimme { position: relative; height: 56px; background: var(--ton-hell); overflow: hidden; }
+.fuellung { position: absolute; inset: 0 auto 0 0; background: var(--ton); }
+.name { position: absolute; inset: 0 auto 0 0; width: 116px; padding: 0 4px 0 16px; color: #fff; font-size: 23px; font-weight: 600; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stimme input { position: absolute; left: 116px; top: 0; width: calc(100% - 200px); height: 100%; }
+.solo { position: absolute; right: 8px; top: 6px; width: 64px; height: 44px; border-radius: 6px; background: #fff; font-size: 17px; font-weight: 600; }
+.solo[aria-pressed=true] { background: var(--tinte); color: #fff; }
+.stimme.aus { background: var(--flaeche); }
+.stimme.aus .name { color: var(--grau); text-decoration: line-through; }
+.stimme.aus :is(.fuellung, input) { visibility: hidden; }
+.name:focus-visible, .solo:focus-visible { outline-offset: -4px; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.stimme input::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 32px; border-radius: 3px; background: #fff; }
+.stimme input::-moz-range-thumb { width: 6px; height: 32px; border: 0; border-radius: 3px; background: #fff; }
+
+#schleife { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px 0; }
+#schleife input[type=number] { width: 62px; height: 44px; border: 2px solid var(--tinte); border-radius: 6px; text-align: center; }
+.haken { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; }
+.haken input { width: 22px; height: 22px; accent-color: var(--tinte); }
+
+.tempo { display: flex; align-items: center; gap: 16px; padding: 8px 16px 0; }
+.tempo input { flex: 1; min-width: 0; height: 44px; }
+.tempo output { width: 62px; text-align: right; font-size: 21px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.tempo input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--tinte); }
+.tempo input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; background: var(--tinte); }
+.tempo input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--tinte); }
+.tempo input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--tinte); }
+
+.transport { display: grid; grid-template-columns: 1fr 72px 1fr; align-items: center; padding: 4px 12px 12px; }
+.transport .text { text-decoration: none; font-weight: 400; text-align: left; justify-self: start; }
+.transport #wiederholen { justify-self: end; }
+#wiederholen[aria-pressed=true] { font-weight: 600; text-decoration: underline; }
+#play { width: 72px; height: 72px; padding: 0; border-radius: 50%; background: var(--tinte); display: grid; place-items: center; }
+#play svg { width: 32px; height: 32px; fill: #fff; }
+
+/* Teilen */
+dialog { width: min(440px, calc(100vw - 24px)); padding: 22px; border: 0; border-radius: 10px; color: inherit; }
+dialog::backdrop { background: rgb(26 32 54 / 0.6); }
+#qr { display: block; width: 100%; margin: 12px 0; image-rendering: pixelated; }
+#qr-info { margin-bottom: 14px; }
+.schliessen { display: block; margin: 8px 0 0 auto; }
+
+@media (min-width: 760px) {
+  #pult { display: grid; grid-template-columns: 1fr 360px; align-items: end; border-top: 4px solid var(--tinte); }
+  #stimmen { grid-row: 1 / span 3; grid-template-columns: 1fr 1fr; align-self: stretch; }
+  .stimme { height: auto; min-height: 64px; }
+  .solo { top: calc(50% - 22px); }
+}
+@media (max-width: 759px) and (max-height: 720px) {
+  .stimme { height: 46px; }
+  .solo { top: 1px; }
+  .transport { padding-bottom: 6px; }
+  #play { width: 60px; height: 60px; justify-self: center; }
+}
+@media (prefers-reduced-motion: no-preference) { #blatt { scroll-behavior: smooth; } }
